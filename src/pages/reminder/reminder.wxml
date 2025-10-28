@@ -1,0 +1,31 @@
+<!-- 用药提醒页面 -->
+<view class="container">
+  <view class="reminder-content card">
+    <view class="reminder-header">
+      <view class="icon-container">
+        <text class="icon">⏰</text>
+      </view>
+      <text class="title">用药提醒</text>
+    </view>
+
+    <view class="medication-info" wx:if="{{medication}}">
+      <text class="med-name">{{medication.name}}</text>
+      <text class="med-dose">{{medication.dose}}</text>
+      <text class="reminder-text">现在是服用药物的时间了，请按时服药以保持健康。</text>
+    </view>
+
+    <view class="actions">
+      <button class="take-btn" type="primary" bindtap="takeMedicine">我已服用</button>
+      <button class="later-btn" bindtap="remindLater">稍后提醒</button>
+    </view>
+  </view>
+
+  <!-- 用药说明 -->
+  <view class="instructions card">
+    <view class="section-title">用药说明</view>
+    <text class="instruction-text">• 请用温水送服药物
+• 避免与某些食物同时服用
+• 如出现不适请立即咨询医生
+• 请将药物存放在儿童接触不到的地方</text>
+  </view>
+</view>

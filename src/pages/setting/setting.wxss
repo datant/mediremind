@@ -1,0 +1,176 @@
+/* 用药设置页面样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f8f8f8;
+  padding-bottom: 40rpx;
+}
+
+/* 头部样式 */
+.header {
+  background-color: #1989fa;
+  color: white;
+  padding: 40rpx;
+  text-align: center;
+  position: relative;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 表单样式 */
+.setting-form {
+  margin: 30rpx 40rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+
+input {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 30rpx;
+  width: 100%;
+}
+
+/* 时间选择器 */
+.picker {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 30rpx;
+  color: #333;
+}
+
+/* 重复日期选择 */
+.repeat-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.day-item {
+  width: 70rpx;
+  height: 70rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 35rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.day-item.selected {
+  background-color: #1989fa;
+  color: white;
+  border-color: #1989fa;
+}
+
+/* 添加按钮 */
+.add-btn {
+  margin-top: 20rpx;
+  background-color: #1989fa;
+  color: white;
+  font-size: 32rpx;
+}
+
+/* 列表样式 */
+.medication-list {
+  margin: 0 40rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  margin-top: 40rpx;
+}
+
+.medication-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.medication-item {
+  padding: 30rpx;
+}
+
+.med-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.med-name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.edit-btn,
+.delete-btn {
+  font-size: 28rpx;
+}
+
+.edit-btn {
+  color: #1989fa;
+}
+
+.delete-btn {
+  color: #ff4d4f;
+}
+
+.med-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.info-item {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+button {
+  margin: 0;
+}
+
+button::after {
+  border: none;
+}

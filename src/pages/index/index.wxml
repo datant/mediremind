@@ -1,0 +1,52 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- 用户未登录时显示 -->
+  <view wx:if="{{!isLogin}}" class="login-prompt">
+    <view class="login-card card">
+      <view class="logo-icon">
+        <text class="icon">💊</text>
+      </view>
+      <text class="title">欢迎使用用药提醒</text>
+      <text class="subtitle">登录后设置您的用药习惯</text>
+      <button class="login-btn" type="primary" bindtap="goLogin">立即登录</button>
+    </view>
+  </view>
+
+  <!-- 用户已登录时显示 -->
+  <view wx:else class="medication-content">
+    <!-- 今日用药提醒 -->
+    <view class="today-reminder card">
+      <view class="section-title">
+        <text>{{currentDate}}</text>
+        <text class="subtitle">{{weekday}}</text>
+      </view>
+      
+      <!-- 有用药计划时 -->
+      <view wx:if="{{todayMedications.length > 0}}">
+        <view wx:for="{{todayMedications}}" wx:key="index" class="medication-item">
+          <view class="med-info">
+            <text class="med-name">{{item.name}}</text>
+            <text class="med-dose">{{item.dose}}</text>
+          </view>
+          <view class="med-time">
+            <text>{{item.time}}</text>
+            <view wx:if="{{!item.taken}}" class="status pending">待服用</view>
+            <view wx:else class="status taken">已服用</view>
+          </view>
+          <button wx:if="{{!item.taken}}" class="take-btn" bindtap="markAsTaken" data-index="{{index}}">已服用</button>
+        </view>
+      </view>
+      
+      <!-- 无用药计划时 -->
+      <view wx:else class="empty-reminder">
+        <text>今日暂无用药提醒</text>
+        <button class="setting-btn" bindtap="goSetting">添加用药</button>
+      </view>
+    </view>
+
+    <!-- 快速操作 -->
+    <view class="quick-actions card">
+      <button type="primary" bindtap="goSetting">设置用药提醒</button>
+    </view>
+  </view>
+</view>

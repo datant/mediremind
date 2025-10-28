@@ -1,0 +1,66 @@
+<!-- 用药设置页面 -->
+<view class="container">
+  <view class="header">
+    <text class="title">用药设置</text>
+  </view>
+
+  <view class="setting-form card">
+    <view class="form-item">
+      <text class="label">药品名称</text>
+      <input type="text" placeholder="请输入药品名称" bindinput="onNameInput" value="{{newMedication.name}}"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">用药剂量</text>
+      <input type="text" placeholder="例如：1片" bindinput="onDoseInput" value="{{newMedication.dose}}"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">提醒时间</text>
+      <picker mode="time" bindchange="onTimeChange" value="{{newMedication.time}}">
+        <view class="picker">
+          {{newMedication.time || '请选择提醒时间'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">重复设置</text>
+      <view class="repeat-days">
+        <view wx:for="{{weekdays}}" wx:key="index" class="day-item {{newMedication.repeatDays.includes(item.value) ? 'selected' : ''}}" bindtap="toggleDay" data-day="{{item.value}}">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="add-btn" type="primary" bindtap="addMedication">添加用药提醒</button>
+  </view>
+
+  <!-- 已设置的用药提醒列表 -->
+  <view class="medication-list">
+    <view class="section-title">
+      <text>已设置的提醒</text>
+    </view>
+
+    <view wx:if="{{medications.length > 0}}" class="medication-items">
+      <view wx:for="{{medications}}" wx:key="index" class="medication-item card">
+        <view class="med-header">
+          <text class="med-name">{{item.name}}</text>
+          <view class="actions">
+            <text class="edit-btn" bindtap="editMedication" data-index="{{index}}">编辑</text>
+            <text class="delete-btn" bindtap="deleteMedication" data-index="{{index}}">删除</text>
+          </view>
+        </view>
+        <view class="med-info">
+          <text class="info-item">剂量：{{item.dose}}</text>
+          <text class="info-item">时间：{{item.time}}</text>
+          <text class="info-item">重复：{{getRepeatText(item.repeatDays)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <text>暂无用药提醒设置</text>
+    </view>
+  </view>
+</view>

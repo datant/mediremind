@@ -1,0 +1,128 @@
+/* 用药提醒页面样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f8f8f8;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 提醒内容样式 */
+.reminder-content {
+  text-align: center;
+}
+
+.reminder-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.icon-container {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+  background-color: #fff2e8;
+  border-radius: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  font-size: 80rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1989fa;
+}
+
+/* 药物信息 */
+.medication-info {
+  margin-bottom: 50rpx;
+}
+
+.med-name {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.med-dose {
+  display: block;
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 30rpx;
+}
+
+.reminder-text {
+  font-size: 30rpx;
+  color: #999;
+  line-height: 44rpx;
+}
+
+/* 按钮区域 */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.take-btn {
+  background-color: #1989fa;
+  color: white;
+  font-size: 34rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+}
+
+.later-btn {
+  background-color: white;
+  color: #666;
+  font-size: 34rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  border: 2rpx solid #ddd;
+}
+
+/* 用药说明 */
+.instructions {
+  flex: 1;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.instruction-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 48rpx;
+}
+
+button {
+  margin: 0;
+}
+
+button::after {
+  border: none;
+}
